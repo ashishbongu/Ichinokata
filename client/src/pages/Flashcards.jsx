@@ -112,46 +112,57 @@ export default function Flashcards() {
           Click the card to reveal the answer.
         </p>
 
-        <div
-          onClick={() => setFlipped(!flipped)}
-          className="mt-16 cursor-pointer rounded-3xl border border-white/10 bg-black/40 p-12 backdrop-blur-xl transition hover:border-yellow-400"
+       <div
+        className={`flashcard mt-16 cursor-pointer ${
+            flipped ? "flipped" : ""
+        }`}
+        onClick={() => setFlipped(!flipped)}
         >
+        <div className="flashcard-inner">
 
-          {!flipped ? (
+            {/* FRONT */}
 
-            <div>
+            <div className="flashcard-face rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl p-12 flex flex-col items-center justify-center text-center hover:border-yellow-400 transition">
 
-              <p className="text-yellow-400">
+            <p className="uppercase tracking-[0.3em] text-yellow-400 text-sm">
                 Question
-              </p>
+            </p>
 
-              <h2 className="mt-8 text-3xl text-white leading-relaxed">
+            <h2 className="mt-8 text-3xl md:text-4xl leading-relaxed text-white">
                 {card.question}
-              </h2>
+            </h2>
+
+            <p className="mt-10 text-zinc-400">
+                Click to Reveal
+            </p>
 
             </div>
 
-          ) : (
+            {/* BACK */}
 
-            <div>
+            <div className="flashcard-face flashcard-back rounded-3xl border border-yellow-400/40 bg-black/40 backdrop-blur-xl p-12 flex flex-col justify-center">
 
-              <p className="text-green-400">
+            <p className="uppercase tracking-[0.3em] text-green-400 text-center text-sm">
                 Answer
-              </p>
+            </p>
 
-              <h2 className="mt-8 text-3xl text-white">
+            <h2 className="mt-6 text-3xl text-center text-white">
                 {card.answer}
-              </h2>
+            </h2>
 
-              <p className="mt-8 leading-8 text-zinc-300">
+            <div className="mt-10 border-t border-white/10 pt-8">
+
+                <p className="text-zinc-300 leading-8 text-center">
                 {card.explanation}
-              </p>
+                </p>
 
             </div>
 
-          )}
+            </div>
 
         </div>
+        </div>
+
 
         <div className="mt-10 flex items-center justify-between">
 
