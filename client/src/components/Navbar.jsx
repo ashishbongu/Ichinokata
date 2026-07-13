@@ -1,7 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
-import { Zap } from "lucide-react";
+import { Menu, X, Zap } from "lucide-react";
+import { useState } from "react";
 
 export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   const navLinkClass = ({ isActive }) =>
     `transition-colors duration-300 ${
       isActive
@@ -10,18 +13,20 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800 bg-black/80 backdrop-blur-md">
-      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 lg:px-8">
+    <header className="absolute top-0 left-0 z-50 w-full">
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 lg:px-12">
+
         {/* Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2 text-xl font-bold tracking-wide text-white"
+          className="flex items-center gap-2 text-2xl font-bold tracking-wider text-white"
         >
-          <span>ICHINOKATA</span>
+          
+          ICHINOKATA
         </Link>
 
-        {/* Navigation */}
-        <div className="hidden items-center gap-8 md:flex">
+        {/* Desktop Navigation */}
+        <div className="hidden items-center gap-10 md:flex">
           <NavLink to="/" className={navLinkClass}>
             Home
           </NavLink>
@@ -35,13 +40,48 @@ export default function Navbar() {
           </NavLink>
         </div>
 
-        {/* CTA */}
-        <Link
-          to="/explore"
-          className="rounded-xl bg-yellow-400 px-5 py-2.5 font-semibold text-black transition-all duration-300 hover:scale-105 hover:bg-yellow-300"
+        {/* Mobile Menu Button */}
+        <button
+          className="text-white md:hidden"
+          onClick={() => setIsOpen(!isOpen)}
         >
-          Get Started
-        </Link>
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+
+        {/* Mobile Dropdown */}
+        {isOpen && (
+          <div className="absolute left-4 right-4 top-20 rounded-2xl border border-white/10 bg-black/80 p-6 backdrop-blur-xl md:hidden">
+
+            <div className="flex flex-col gap-5">
+
+              <NavLink
+                to="/"
+                className={navLinkClass}
+                onClick={() => setIsOpen(false)}
+              >
+                Home
+              </NavLink>
+
+              <NavLink
+                to="/explore"
+                className={navLinkClass}
+                onClick={() => setIsOpen(false)}
+              >
+                Forge
+              </NavLink>
+
+              <NavLink
+                to="/flashcards"
+                className={navLinkClass}
+                onClick={() => setIsOpen(false)}
+              >
+                Flashcards
+              </NavLink>
+
+            </div>
+
+          </div>
+        )}
       </nav>
     </header>
   );
