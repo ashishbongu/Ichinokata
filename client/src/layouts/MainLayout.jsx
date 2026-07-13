@@ -2,12 +2,10 @@ import Navbar from "../components/Navbar";
 
 export default function MainLayout({ children }) {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-[#09090B] text-white">
       <Navbar />
 
-      <main className="p-8">
-        {children}
-      </main>
+      <main>{children}</main>
     </div>
   );
 }

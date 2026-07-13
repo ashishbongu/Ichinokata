@@ -5,7 +5,7 @@ import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import Explore from "./pages/Explore";
 import Quiz from "./pages/Quiz";
-import Flashcards from "./pages/Flashcards";
+import Flashcards from "./pages/Flashcards"; 
 
 export default function App() {
   return (
