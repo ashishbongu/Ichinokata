@@ -79,8 +79,8 @@ node server.js
 ## AI Usage
 
 AI was used to:
-- Generate quizzes from user input.
-- Generate explanations for correct answers.
+- Generate Skeleton of the code and then enhanced manually
+- Generate explanations for certain implementations.
 - Assist during development for UI implementation, debugging, and code suggestions.
 
 ## Known Limitations
