@@ -2,6 +2,8 @@
 
 Ichinokata is an AI-powered study assistant that generates quizzes from a topic or study notes. Users can answer quizzes, review explanations, and save important questions as flashcards for later revision.
 
+### Demo Link: https://drive.google.com/file/d/1AcVyvzLz6dJ9t446BfHKCzG39IVa3Hle/view?usp=sharing
+
 ## Features
 
 - Generate quizzes using AI
